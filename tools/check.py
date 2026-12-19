@@ -25,7 +25,7 @@ FORK_KEYS = [
     "homesteadBlock", "gasRepriceBlock", "dieHardBlock", "gothamBlock",
     "defuseDifficultyBombBlock", "atlantisBlock", "aghartaBlock",
     "phoenixBlock", "thanosBlock", "magnetoBlock", "mystiqueBlock",
-    "spiralBlock",
+    "spiralBlock", "waspBlock",
 ]
 
 MINIMUM_DIFFICULTY = 0x20000
@@ -164,6 +164,8 @@ def genesis_hash(genesis):
         data(mix, 32),
         data(genesis.get("nonce", "0x0"), 8),
     ]
+    if genesis["config"].get("waspBlock") == 0:
+        fields.append(be(quantity(genesis.get("baseFeePerGas", "0x0"))))
     return k256(rlp(fields))
 
 
